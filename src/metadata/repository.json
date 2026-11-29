@@ -2,34 +2,39 @@
   "schemaVersion": 1,
   "kind": "adapter",
   "title": "Ankhorage Cerbos Infrastructure",
-  "summary": "Provides a runtime-neutral Cerbos authorization service adapter as portable workload and policy intent.",
-  "purpose": "Represent Cerbos authorization infrastructure without embedding Kubernetes- or Compose-specific materialization.",
+  "summary": "Provides a runtime-neutral Cerbos infrastructure adapter and a server-only Cerbos decision port for trusted external API brokers.",
+  "purpose": "Represent Cerbos infrastructure and fail-closed request authorization without embedding runtime materialization or host-specific transport.",
   "domain": "authorization service infrastructure",
   "responsibilities": [
     "Contribute the Cerbos service workload to provider-neutral infrastructure desired state.",
     "Package Cerbos policy files for runtime materialization.",
-    "Return the common infrastructure service adapter boundary."
+    "Return the common infrastructure service adapter boundary.",
+    "Expose a host-injected, fail-closed Cerbos decision port for trusted external API operations."
   ],
   "boundaries": [
     "Does not define portable infrastructure contracts.",
-    "Does not evaluate application authorization decisions.",
+    "Does not configure or directly connect to a Cerbos PDP; hosts inject their selected decision transport.",
+    "Does not accept client-defined authorization scope, upstream targets, or credentials.",
     "Does not contain Kubernetes- or Docker Compose-specific deployment branches."
   ],
   "audience": [
     "Infrastructure composition selecting Cerbos as an authorization service.",
-    "Runtimes that materialize portable service workloads and policy files."
+    "Runtimes that materialize portable service workloads and policy files.",
+    "Server hosts composing trusted external API broker authorization."
   ],
   "useCases": [
     "Add a Cerbos authorization service to portable infrastructure intent.",
     "Deliver Cerbos policy files to the selected runtime.",
-    "Compose Cerbos independently of the concrete runtime provider."
+    "Compose Cerbos independently of the concrete runtime provider.",
+    "Authorize a trusted external API operation with a host-selected Cerbos PDP."
   ],
   "architecture": {
     "role": "A runtime-neutral service adapter contributing Cerbos workload and policy artifacts.",
     "invariants": [
       "Runtime-specific materialization belongs to the selected runtime adapter.",
       "Cerbos policy artifacts remain explicit portable inputs.",
-      "The adapter exposes only the provider-neutral service boundary."
+      "The infrastructure adapter exposes a provider-neutral service boundary.",
+      "The request authorization factory is server-only, host-transport-injected, and fail-closed."
     ]
   },
   "implements": [
@@ -41,7 +46,7 @@
   ],
   "constraints": {
     "limitations": [
-      "Application-level authorization calls and policy authoring workflows remain outside this package."
+      "PDP client configuration, caller authentication, and policy authoring workflows remain host-owned."
     ]
   }
 }
