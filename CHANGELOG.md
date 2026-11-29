@@ -1,5 +1,11 @@
 # @ankhorage/cerbos
 
+## 0.2.5
+
+### Patch Changes
+
+- d270385: Add a server-only, fail-closed Cerbos authorization adapter for trusted external API broker operations.
+
 ## 0.2.4
 
 ### Patch Changes
