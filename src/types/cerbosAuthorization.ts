@@ -68,6 +68,17 @@ export type CerbosDecisionTransport = (
   request: CerbosDecisionRequest,
 ) => CerbosDecisionResponse | Promise<CerbosDecisionResponse>;
 
+/** Configure the server-only HTTP boundary used to reach a Cerbos PDP. */
+export interface CreateCerbosHttpDecisionTransportOptions {
+  /** Base URL supplied by the trusted host from its `CERBOS_URL` infrastructure output. */
+  readonly cerbosUrl: string;
+  /** Optional server-owned fetch implementation for runtimes that do not expose the global API. */
+  readonly fetchAsync?: CerbosHttpFetch;
+}
+
+/** Describe the minimal server-owned HTTP capability required by the Cerbos transport. */
+export type CerbosHttpFetch = (input: string, init: RequestInit) => Promise<Response>;
+
 /** Configure the server-only authorization port supplied to the trusted API broker. */
 export interface CreateTrustedExternalBrokerCerbosAuthorizerOptions {
   readonly resolveVerifiedCaller: ResolveVerifiedCerbosCaller;
