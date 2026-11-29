@@ -37,15 +37,15 @@ async function authorizeTrustedExternalBrokerOperationAsync(
   options: CreateTrustedExternalBrokerCerbosAuthorizerOptions,
   input: TrustedExternalBrokerAuthorizationInput,
 ): Promise<boolean> {
-  const caller = options.resolveVerifiedCaller(input.context.caller);
-  if (
-    !isCompleteScope(input.context.scope) ||
-    !isCompleteOperation(input.request) ||
-    !isVerifiedCaller(caller)
-  ) {
-    return false;
-  }
   try {
+    const caller = options.resolveVerifiedCaller(input.context.caller);
+    if (
+      !isCompleteScope(input.context.scope) ||
+      !isCompleteOperation(input.request) ||
+      !isVerifiedCaller(caller)
+    ) {
+      return false;
+    }
     const decision = await options.decideAsync(createCerbosDecisionRequest(caller, input));
     return isAllowDecision(decision);
   } catch {
