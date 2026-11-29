@@ -4,6 +4,8 @@ graph LR
   module_src_constants_infra_ts["src/constants/infra.ts"]
   module_src_features_authorization_infrastructure_application_cerbosLifecycle_ts["src/features/authorization-infrastructure/application/cerbosLifecycle.ts"]
   module_src_features_authorization_infrastructure_application_createCerbosWorkload_ts["src/features/authorization-infrastructure/application/createCerbosWorkload.ts"]
+  module_src_features_authorization_infrastructure_composition_createCerbosHttpDecisionTransport_test_ts["src/features/authorization-infrastructure/composition/createCerbosHttpDecisionTransport.test.ts"]
+  module_src_features_authorization_infrastructure_composition_createCerbosHttpDecisionTransport_ts["src/features/authorization-infrastructure/composition/createCerbosHttpDecisionTransport.ts"]
   module_src_features_authorization_infrastructure_composition_createInfraAdapter_ts["src/features/authorization-infrastructure/composition/createInfraAdapter.ts"]
   module_src_features_authorization_infrastructure_composition_createTrustedExternalBrokerCerbosAuthorizer_test_ts["src/features/authorization-infrastructure/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"]
   module_src_features_authorization_infrastructure_composition_createTrustedExternalBrokerCerbosAuthorizer_ts["src/features/authorization-infrastructure/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"]
@@ -21,12 +23,21 @@ graph LR
   module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionResult
   export_CerbosDecisionTransport["CerbosDecisionTransport"]
   module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionTransport
+  export_CerbosHttpFetch["CerbosHttpFetch"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosHttpFetch
   export_CerbosPrincipal["CerbosPrincipal"]
   module_src_types_cerbosAuthorization_ts --> export_CerbosPrincipal
   export_CerbosResource["CerbosResource"]
   module_src_types_cerbosAuthorization_ts --> export_CerbosResource
   export_CerbosVerifiedCaller["CerbosVerifiedCaller"]
   module_src_types_cerbosAuthorization_ts --> export_CerbosVerifiedCaller
+  export_createCerbosHttpDecisionTransport["createCerbosHttpDecisionTransport"]
+  module_src_features_authorization_infrastructure_composition_createCerbosHttpDecisionTransport_ts --> export_createCerbosHttpDecisionTransport
+  export_createCerbosHttpDecisionTransport -.-> export_CerbosDecisionTransport
+  export_createCerbosHttpDecisionTransport -.-> export_CreateCerbosHttpDecisionTransportOptions
+  export_CreateCerbosHttpDecisionTransportOptions["CreateCerbosHttpDecisionTransportOptions"]
+  module_src_types_cerbosAuthorization_ts --> export_CreateCerbosHttpDecisionTransportOptions
+  export_CreateCerbosHttpDecisionTransportOptions -.-> export_CerbosHttpFetch
   export_createInfraAdapter["createInfraAdapter"]
   module_src_features_authorization_infrastructure_composition_createInfraAdapter_ts --> export_createInfraAdapter
   export_createTrustedExternalBrokerCerbosAuthorizer["createTrustedExternalBrokerCerbosAuthorizer"]

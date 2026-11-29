@@ -45,6 +45,12 @@ Kind: `unknown`
 Module: `src/types/cerbosAuthorization.ts`
 Source: `src/types/cerbosAuthorization.ts:67:1`
 
+## CerbosHttpFetch
+
+Kind: `unknown`
+Module: `src/types/cerbosAuthorization.ts`
+Source: `src/types/cerbosAuthorization.ts:80:1`
+
 ## CerbosPrincipal
 
 Kind: `type`
@@ -86,6 +92,39 @@ Source: `src/types/cerbosAuthorization.ts:2:1`
 | attributes | property | `Readonly<Record<string, unknown>> \| undefined` | no |  |
 | id | property | `string` | yes |  |
 | roles | property | `readonly string[] \| undefined` | no |  |
+
+## createCerbosHttpDecisionTransport
+
+Kind: `function`
+Module: `src/features/authorization-infrastructure/composition/createCerbosHttpDecisionTransport.ts`
+Source: `src/features/authorization-infrastructure/composition/createCerbosHttpDecisionTransport.ts:17:1`
+
+Create a server-only Cerbos resource-check transport from a trusted `CERBOS_URL` output.
+
+Invalid configuration, transport failures, unexpected HTTP responses, and malformed PDP output
+return an empty decision set so the consuming authorizer denies the request. Generated clients
+never receive the Cerbos URL or any PDP response.
+
+@security The URL is accepted only at host composition; this adapter normalizes failures to deny-safe output.
+
+### Signatures
+
+- `(options: CreateCerbosHttpDecisionTransportOptions) => CerbosDecisionTransport`
+  - options: `CreateCerbosHttpDecisionTransportOptions`
+  - returns: `CerbosDecisionTransport`
+
+## CreateCerbosHttpDecisionTransportOptions
+
+Kind: `type`
+Module: `src/types/cerbosAuthorization.ts`
+Source: `src/types/cerbosAuthorization.ts:72:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| cerbosUrl | property | `string` | yes |  |
+| fetchAsync | property | `CerbosHttpFetch \| undefined` | no |  |
 
 ## createInfraAdapter
 
@@ -129,7 +168,7 @@ always deny without exposing policy diagnostics.
 
 Kind: `type`
 Module: `src/types/cerbosAuthorization.ts`
-Source: `src/types/cerbosAuthorization.ts:72:1`
+Source: `src/types/cerbosAuthorization.ts:83:1`
 
 ### Members
 
@@ -167,7 +206,7 @@ Source: `src/types/cerbosAuthorization.ts:23:1`
 
 Kind: `type`
 Module: `src/types/cerbosAuthorization.ts`
-Source: `src/types/cerbosAuthorization.ts:78:1`
+Source: `src/types/cerbosAuthorization.ts:89:1`
 
 ### Members
 

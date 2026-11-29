@@ -130,6 +130,26 @@
     "structuredRows": []
   },
   {
+    "name": "CerbosHttpFetch",
+    "description": null,
+    "isReadme": false,
+    "examples": [],
+    "kind": "unknown",
+    "modulePath": "src/types/cerbosAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cerbosAuthorization.ts",
+      "line": 80,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "CerbosPrincipal",
     "description": null,
     "isReadme": false,
@@ -256,6 +276,80 @@
     "structuredRows": []
   },
   {
+    "name": "createCerbosHttpDecisionTransport",
+    "description": "Create a server-only Cerbos resource-check transport from a trusted `CERBOS_URL` output.\n\nInvalid configuration, transport failures, unexpected HTTP responses, and malformed PDP output\nreturn an empty decision set so the consuming authorizer denies the request. Generated clients\nnever receive the Cerbos URL or any PDP response.\n\n@security The URL is accepted only at host composition; this adapter normalizes failures to deny-safe output.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "function",
+    "modulePath": "src/features/authorization-infrastructure/composition/createCerbosHttpDecisionTransport.ts",
+    "sourceLocation": {
+      "filePath": "src/features/authorization-infrastructure/composition/createCerbosHttpDecisionTransport.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CerbosDecisionTransport",
+      "CreateCerbosHttpDecisionTransportOptions"
+    ],
+    "signatures": [
+      {
+        "label": "(options: CreateCerbosHttpDecisionTransportOptions) => CerbosDecisionTransport",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "CreateCerbosHttpDecisionTransportOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "CerbosDecisionTransport",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CreateCerbosHttpDecisionTransportOptions",
+    "description": null,
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/cerbosAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cerbosAuthorization.ts",
+      "line": 72,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CerbosHttpFetch"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cerbosUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fetchAsync",
+        "kind": "property",
+        "type": "CerbosHttpFetch | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "createInfraAdapter",
     "description": "Create the canonical runtime-neutral Cerbos authorization adapter.\n\nCerbos contributes one portable workload plus policy files. The selected runtime owns their\nconcrete materialization; this provider contains no Kubernetes or Compose branches.",
     "isReadme": true,
@@ -328,7 +422,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 72,
+      "line": 83,
       "column": 1
     },
     "exportPaths": [
@@ -444,7 +538,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 78,
+      "line": 89,
       "column": 1
     },
     "exportPaths": [

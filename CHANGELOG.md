@@ -1,5 +1,11 @@
 # @ankhorage/cerbos
 
+## 0.2.6
+
+### Patch Changes
+
+- e37779c: Add a fail-closed server-only HTTP decision transport for trusted Cerbos broker authorization.
+
 ## 0.2.5
 
 ### Patch Changes
