@@ -45,22 +45,22 @@ describe('createTrustedExternalBrokerCerbosAuthorizer', () => {
     ).toBe(false);
     expect(requests).toEqual([]);
   });
+});
 
-  it('denies a throwing host caller resolver before contacting Cerbos', async () => {
-    const requests: unknown[] = [];
-    const authorizer = createTrustedExternalBrokerCerbosAuthorizer({
-      resolveVerifiedCaller: () => {
-        throw new Error('identity unavailable');
-      },
-      decideAsync: (request) => {
-        requests.push(request);
-        return { results: [{ action: 'execute', effect: 'allow' }] };
-      },
-    });
-
-    expect(await authorizer.authorizeAsync(createInput())).toBe(false);
-    expect(requests).toEqual([]);
+it('denies a throwing host caller resolver before contacting Cerbos', async () => {
+  const requests: unknown[] = [];
+  const authorizer = createTrustedExternalBrokerCerbosAuthorizer({
+    resolveVerifiedCaller: () => {
+      throw new Error('identity unavailable');
+    },
+    decideAsync: (request) => {
+      requests.push(request);
+      return { results: [{ action: 'execute', effect: 'allow' }] };
+    },
   });
+
+  expect(await authorizer.authorizeAsync(createInput())).toBe(false);
+  expect(requests).toEqual([]);
 });
 
 function createAllowedAuthorizer() {
