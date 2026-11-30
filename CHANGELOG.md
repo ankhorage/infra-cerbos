@@ -1,5 +1,11 @@
 # @ankhorage/cerbos
 
+## 1.0.0
+
+### Major Changes
+
+- 3439b90: Remove the transferred Cerbos decision transport and trusted external broker authorizer APIs. Use `@ankhorage/authz-cerbos` for authorization operations.
+
 ## 0.2.6
 
 ### Patch Changes
