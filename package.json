@@ -44,7 +44,7 @@
     "check-types": "bun run typecheck",
     "test": "bun test src",
     "test:packed-consumer": "bun consumer-tests/packedConsumer.ts",
-    "docs": "paradox && ankhorage-prettier --write README.md paradox",
+    "docs": "paradox && ankhorage-prettier --write README.md docs",
     "prepack": "bun run build",
     "lint": "ankhorage-eslint . --max-warnings=0",
     "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
@@ -56,13 +56,13 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/contracts": "^26.13.0"
+    "@ankhorage/contracts": "latest"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.12.9",
-    "@ankhorage/paradox": "^0.1.27",
+    "@ankhorage/devtools": "latest",
+    "@ankhorage/paradox": "latest",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "~6.0.3"
   },
   "packageManager": "bun@1.4.5"

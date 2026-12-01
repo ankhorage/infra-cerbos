@@ -1,9 +1,11 @@
 [
   {
     "name": "createInfraAdapter",
+    "title": null,
     "description": "Create the canonical runtime-neutral Cerbos authorization adapter.\n\nCerbos contributes one portable workload plus policy files. The selected runtime owns their\nconcrete materialization; this provider contains no Kubernetes or Compose branches.",
     "isReadme": true,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/authorization-infrastructure/composition/createInfraAdapter.ts",
     "sourceLocation": {
@@ -11,9 +13,7 @@
       "line": 21,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [
       {
@@ -28,9 +28,11 @@
   },
   {
     "name": "infraAdapterDescriptor",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "value",
     "modulePath": "src/constants/infra.ts",
     "sourceLocation": {
@@ -38,9 +40,7 @@
       "line": 5,
       "column": 14
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
