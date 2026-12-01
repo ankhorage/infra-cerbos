@@ -1,5 +1,11 @@
 # @ankhorage/cerbos
 
+## 1.0.1
+
+### Patch Changes
+
+- ec320b0: update packages
+
 ## 1.0.0
 
 ### Major Changes
